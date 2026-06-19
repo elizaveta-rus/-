@@ -246,7 +246,8 @@ app.post('/api/chat/:chatId/message', async (req, res) => {
     const chat = chats[chatId];
     chat.messages.push({ role: 'user', content: message || '', timestamp: new Date().toISOString() });
 
-    if (checkIfAskingForAnswer(message || '')) chat.attemptsCount++;
+    const askingForAnswer = await checkIfAskingForAnswer(message || '');
+    if (askingForAnswer) chat.attemptsCount++;
 
     try {
         if (chat.attemptsCount >= 3 && !chat.notificationSent) {
@@ -289,9 +290,51 @@ app.post('/api/chat/:chatId/message', async (req, res) => {
     }
 });
 
-function checkIfAskingForAnswer(msg) {
-    const kw = ['дай ответ', 'скажи ответ', 'напиши ответ', 'готовый ответ', 'реши за меня', 'покажи решение'];
-    return kw.some(k => msg.toLowerCase().includes(k));
+async function checkIfAskingForAnswer(msg) {
+    if (!msg || msg.length < 3) return false;
+
+    try {
+        const completion = await deepseekAI.chat.completions.create({
+            model: "deepseek-chat",
+            messages: [
+                {
+                    role: "system",
+                    content: `Ты — анализатор сообщений ученика. Определи, является ли сообщение запросом готового ответа на задачу.
+                    
+Примеры ЗАПРОСОВ (отвечай ДА):
+- "скажи ответ"
+- "реши за меня"
+- "какой правильный ответ"
+- "напиши решение"
+- "д а й о т в е т"
+- "day otvet"
+- "просто скажи сколько получится"
+- "я не знаю, скажи сам"
+
+Примеры НЕ запросов (отвечай НЕТ):
+- "я не понял тему"
+- "помоги разобраться"
+- "как решать такие задачи"
+- "объясни ещё раз"
+- любой вопрос по существу задачи
+
+Ответь ТОЛЬКО одним словом: ДА или НЕТ`
+                },
+                { role: "user", content: msg }
+            ],
+            temperature: 0,
+            max_tokens: 5
+        });
+
+        const answer = completion.choices[0].message.content.trim().toUpperCase();
+        return answer === 'ДА';
+
+    } catch (error) {
+        console.error('Ошибка проверки:', error.message);
+        // fallback: если LLM недоступна — используем старый метод
+        const kw = ['дай ответ', 'скажи ответ', 'напиши ответ', 'готовый ответ', 'реши за меня', 'покажи решение'];
+        return kw.some(k => msg.toLowerCase().includes(k));
+    }
 }
 
 function generateClassCode() {
