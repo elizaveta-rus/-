@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель учителя — ОГЭ 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .teacher-panel {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group input {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #d5f5e3;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn-green {
+            background: #2ecc71;
+            color: white;
+        }
+
+            .btn-green:hover {
+                background: #27ae60;
+            }
+
+        .code-display {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 2em;
+            letter-spacing: 5px;
+            margin: 20px 0;
+        }
+
+        .notification-card {
+            background: white;
+            border: 2px solid #e8f5e9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+            .notification-card.new {
+                border-left: 4px solid #e74c3c;
+                background: #fff5f5;
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border: 2px solid #d5f5e3;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+            .tab.active {
+                background: #2ecc71;
+                color: white;
+                border-color: #27ae60;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👨‍🏫 Панель учителя</h1>
+            <p>ОГЭ Математика 2026</p>
+        </header>
+
+        <div class="teacher-panel">
+            <!-- Экран входа -->
+            <div id="loginScreen">
+                <h2>Вход для учителя</h2>
+                <div class="form-group">
+                    <label>Имя:</label>
+                    <input type="text" id="loginName" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="loginPassword" placeholder="Пароль">
+                </div>
+                <button class="btn btn-green" onclick="login()">Войти</button>
+                <p style="margin-top:15px;">Нет аккаунта? <a href="#" onclick="showRegister()">Зарегистрироваться</a></p>
+            </div>
+
+            <!-- Экран регистрации -->
+            <div id="registerScreen" class="hidden">
+                <h2>Регистрация учителя</h2>
+                <div class="form-group">
+                    <label>Имя:</label>
+                    <input type="text" id="regName" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="regPassword" placeholder="Придумайте пароль">
+                </div>
+                <button class="btn btn-green" onclick="register()">Зарегистрироваться</button>
+                <p style="margin-top:15px;"><a href="#" onclick="showLogin()">← Назад ко входу</a></p>
+            </div>
+
+            <!-- Панель учителя -->
+            <div id="dashboard" class="hidden">
+                <h2>👋 Добро пожаловать, <span id="teacherName"></span>!</h2>
+
+                <div class="code-display" id="classCode"></div>
+                <p style="text-align:center;color:#7f8c8d;">Код класса — передайте ученикам</p>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTeacherTab('notifications')">🔔 Уведомления</div>
+                    <div class="tab" onclick="switchTeacherTab('students')">👥 Ученики</div>
+                </div>
+
+                <div id="notificationsTab">
+                    <div id="notificationsList"></div>
+                </div>
+
+                <div id="studentsTab" class="hidden">
+                    <div id="studentsList"></div>
+                </div>
+
+                <button class="btn" style="background:#e74c3c;color:white;margin-top:20px;" onclick="logout()">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="teacher.js"></script>
+</body>
+</html>

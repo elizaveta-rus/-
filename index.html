@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ Математика — ИИ-помощник</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="exam-structure.css">
+    <!-- KaTeX для формул -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 ОГЭ Математика </h1>
+            <p>ИИ-помощник для подготовки к экзамену • 7-9 классы</p>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button class="structure-toggle" onclick="toggleExamStructure()">
+                    📋 Структура экзамена
+                </button>
+                <a href="/teacher.html" class="structure-toggle" style="text-decoration: none; display: inline-block;">
+                    👨‍🏫 Панель учителя
+                </a>
+            </div>
+        </header>
+
+        <div id="examStructure" class="exam-structure" style="display: none;">
+            <div class="structure-tabs">
+                <button class="tab-btn active" onclick="switchTab('practical', event)">Задания 1-5</button>
+                <button class="tab-btn" onclick="switchTab('part1', event)">Часть 1 (№6-19)</button>
+                <button class="tab-btn" onclick="switchTab('part2', event)">Часть 2 (№20-25)</button>
+            </div>
+
+            <div id="practical" class="structure-content active">
+                <div class="practical-intro">
+                    <h3>📋 Блок практико-ориентированных задач</h3>
+                    <p>Задания 1-5 выполняются на основе одного текста. Выбери тип задачи:</p>
+                </div>
+                <div class="task-card" onclick="selectTask('practical_plan')"><span class="task-number">№1-5</span><span class="task-theme">🏠 План местности</span><span class="task-brief">Дача, участок, город</span></div>
+                <div class="task-card" onclick="selectTask('practical_flat')"><span class="task-number">№1-5</span><span class="task-theme">🏢 Квартира</span><span class="task-brief">План, ремонт, расчёты</span></div>
+                <div class="task-card" onclick="selectTask('practical_tariff')"><span class="task-number">№1-5</span><span class="task-theme">📱 Тарифы</span><span class="task-brief">Связь, интернет</span></div>
+                <div class="task-card" onclick="selectTask('practical_oven')"><span class="task-number">№1-5</span><span class="task-theme">🔥 Печь для бани</span><span class="task-brief">Размеры, КПД</span></div>
+                <div class="task-card" onclick="selectTask('practical_tyres')"><span class="task-number">№1-5</span><span class="task-theme">🚗 Шины</span><span class="task-brief">Маркировка, диаметр</span></div>
+                <div class="task-card" onclick="selectTask('practical_greenhouse')"><span class="task-number">№1-5</span><span class="task-theme">🌿 Теплица</span><span class="task-brief">Размеры, покрытие</span></div>
+                <div class="task-card" onclick="selectTask('practical_paper')"><span class="task-number">№1-5</span><span class="task-theme">📄 Бумага</span><span class="task-brief">Форматы А4, А3</span></div>
+                <div class="task-card" onclick="selectTask('practical_roads')"><span class="task-number">№1-5</span><span class="task-theme">🛣️ Дороги</span><span class="task-brief">Схема, расстояния</span></div>
+                <div class="task-card" onclick="selectTask('practical_umbrella')"><span class="task-number">№1-5</span><span class="task-theme">☂️ Зонт</span><span class="task-brief">Конструкция, спицы</span></div>
+            </div>
+
+            <div id="part1" class="structure-content">
+                <div class="task-card" onclick="selectTask(6)"><span class="task-number">№6</span><span class="task-theme">🔢 Числа и вычисления</span><span class="task-brief">Дроби, степени</span></div>
+                <div class="task-card" onclick="selectTask(7)"><span class="task-number">№7</span><span class="task-theme">📏 Координатная прямая</span><span class="task-brief">Сравнение чисел</span></div>
+                <div class="task-card" onclick="selectTask(8)"><span class="task-number">№8</span><span class="task-theme">🔢 Вычисления и преобразования</span><span class="task-brief">Степени, корни</span></div>
+                <div class="task-card" onclick="selectTask(9)"><span class="task-number">№9</span><span class="task-theme">⚡ Уравнения</span><span class="task-brief">Линейные, квадратные</span></div>
+                <div class="task-card" onclick="selectTask(10)"><span class="task-number">№10</span><span class="task-theme">🎲 Вероятность</span><span class="task-brief">Круги Эйлера, дерево опыта</span></div>
+                <div class="task-card" onclick="selectTask(11)"><span class="task-number">№11</span><span class="task-theme">📈 Графики функций</span><span class="task-brief">Чтение и анализ</span></div>
+                <div class="task-card" onclick="selectTask(12)"><span class="task-number">№12</span><span class="task-theme">📐 Расчёты по формулам</span><span class="task-brief">Подстановка значений</span></div>
+                <div class="task-card" onclick="selectTask(13)"><span class="task-number">№13</span><span class="task-theme">📊 Неравенства</span><span class="task-brief">Линейные, квадратные</span></div>
+                <div class="task-card" onclick="selectTask(14)"><span class="task-number">№14</span><span class="task-theme">📐 Прогрессии</span><span class="task-brief">Арифм. и геометр.</span></div>
+                <div class="task-card" onclick="selectTask(15)"><span class="task-number">№15</span><span class="task-theme">📐 Треугольники</span><span class="task-brief">Пифагор, площадь</span></div>
+                <div class="task-card" onclick="selectTask(16)"><span class="task-number">№16</span><span class="task-theme">📐 Четырёхугольники</span><span class="task-brief">Параллелограмм, трапеция</span></div>
+                <div class="task-card" onclick="selectTask(17)"><span class="task-number">№17</span><span class="task-theme">⭕ Окружность и круг</span><span class="task-brief">Углы, длина, площадь</span></div>
+                <div class="task-card" onclick="selectTask(18)"><span class="task-number">№18</span><span class="task-theme">📐 Фигуры на клетчатой бумаге</span><span class="task-brief">Площади, расстояния</span></div>
+                <div class="task-card" onclick="selectTask(19)"><span class="task-number">№19</span><span class="task-theme">📐 Геометрические высказывания</span><span class="task-brief">Верные/неверные</span></div>
+            </div>
+
+            <div id="part2" class="structure-content">
+                <div class="task-card" onclick="selectTask(20)"><span class="task-number">№20</span><span class="task-theme">📊 Алгебраические выражения</span><span class="task-brief">Сложные преобразования</span></div>
+                <div class="task-card" onclick="selectTask(21)"><span class="task-number">№21</span><span class="task-theme">📝 Текстовая задача</span><span class="task-brief">Движение, работа</span></div>
+                <div class="task-card" onclick="selectTask(22)"><span class="task-number">№22</span><span class="task-theme">📈 Функции и графики</span><span class="task-brief">Построение, исследование</span></div>
+                <div class="task-card" onclick="selectTask(23)"><span class="task-number">№23</span><span class="task-theme">📐 Геометрия: вычисления</span><span class="task-brief">Элементы, площади</span></div>
+                <div class="task-card" onclick="selectTask(24)"><span class="task-number">№24</span><span class="task-theme">📐 Геометрия: доказательство</span><span class="task-brief">Свойства и факты</span></div>
+                <div class="task-card" onclick="selectTask(25)"><span class="task-number">№25</span><span class="task-theme">📐 Геометрия: сложная задача</span><span class="task-brief">Комбинированные</span></div>
+            </div>
+        </div>
+
+        <div class="oge-topics">
+            <div class="topic-badge" onclick="selectTopic('practical')">📋 Задания 1-5</div>
+            <div class="topic-badge" onclick="selectTopic('numbers')">🔢 Числа</div>
+            <div class="topic-badge" onclick="selectTopic('algebra')">📊 Алгебра</div>
+            <div class="topic-badge" onclick="selectTopic('equations')">⚡ Уравнения</div>
+            <div class="topic-badge" onclick="selectTopic('functions')">📈 Функции</div>
+            <div class="topic-badge" onclick="selectTopic('progressions')">📐 Прогрессии</div>
+            <div class="topic-badge" onclick="selectTopic('geometry')">📏 Геометрия</div>
+            <div class="topic-badge" onclick="selectTopic('probability')">🎲 Вероятность</div>
+        </div>
+
+        <div id="newChatScreen" class="new-chat-screen">
+            <h2>Начни подготовку к ОГЭ 2026</h2>
+            <p class="subtitle">Выбери номер задания или тему, и я помогу тебе разобраться</p>
+
+            <div class="form-group">
+                <label for="studentName">Твоё имя:</label>
+                <input type="text" id="studentName" placeholder="Введи своё имя" required>
+            </div>
+
+            <div class="form-group">
+                <label for="classCode">Код класса (дал учитель):</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="classCode" placeholder="Например: A1B2C3" required style="flex: 1;">
+                    <button onclick="resetSavedData()" style="background: none; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; padding: 8px 12px; font-size: 12px;" title="Сбросить сохранённые данные">🔄</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ogeTopic">Выбери задание или тему:</label>
+                <select id="ogeTopic">
+                    <optgroup label="📋 Задания 1-5">
+                        <option value="practical_plan">№1-5 — План местности</option>
+                        <option value="practical_flat">№1-5 — Квартира</option>
+                        <option value="practical_tariff">№1-5 — Тарифы</option>
+                        <option value="practical_oven">№1-5 — Печь для бани</option>
+                        <option value="practical_tyres">№1-5 — Шины</option>
+                        <option value="practical_greenhouse">№1-5 — Теплица</option>
+                        <option value="practical_paper">№1-5 — Бумага</option>
+                        <option value="practical_roads">№1-5 — Дороги</option>
+                        <option value="practical_umbrella">№1-5 — Зонт</option>
+                    </optgroup>
+                    <optgroup label="📝 Часть 1 (№6-19)">
+                        <option value="task6">№6 — Числа и вычисления</option>
+                        <option value="task7">№7 — Координатная прямая</option>
+                        <option value="task8">№8 — Вычисления и преобразования</option>
+                        <option value="task9">№9 — Уравнения</option>
+                        <option value="task10">№10 — Вероятность (все типы)</option>
+                        <option value="task10_classic">№10 — Классическая вероятность</option>
+                        <option value="task10_euler">№10 — Круги Эйлера</option>
+                        <option value="task10_tree">№10 — Дерево случайного опыта</option>
+                        <option value="task11">№11 — Графики функций</option>
+                        <option value="task12">№12 — Расчёты по формулам</option>
+                        <option value="task13">№13 — Неравенства</option>
+                        <option value="task14">№14 — Прогрессии</option>
+                        <option value="task15">№15 — Треугольники</option>
+                        <option value="task16">№16 — Четырёхугольники</option>
+                        <option value="task17">№17 — Окружность и круг</option>
+                        <option value="task18">№18 — Фигуры на клетчатой бумаге</option>
+                        <option value="task19">№19 — Геометрические высказывания</option>
+                    </optgroup>
+                    <optgroup label="📝 Часть 2 (№20-25)">
+                        <option value="task20">№20 — Алгебраические выражения</option>
+                        <option value="task21">№21 — Текстовая задача</option>
+                        <option value="task22">№22 — Функции и графики</option>
+                        <option value="task23">№23 — Геометрия: вычисления</option>
+                        <option value="task24">№24 — Геометрия: доказательство</option>
+                        <option value="task25">№25 — Геометрия: сложная задача</option>
+                    </optgroup>
+                    <optgroup label="📚 По темам">
+                        <option value="numbers">Числа и вычисления</option>
+                        <option value="algebra">Алгебраические выражения</option>
+                        <option value="equations">Уравнения и неравенства</option>
+                        <option value="functions">Функции и графики</option>
+                        <option value="progressions">Прогрессии</option>
+                        <option value="geometry">Геометрия</option>
+                        <option value="probability">Статистика и вероятность</option>
+                        <option value="general">Общая подготовка</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <button onclick="createNewChat()" class="primary-btn">Начать заниматься 🚀</button>
+
+            <div class="chat-history-section">
+                <h3>📚 Мои консультации</h3>
+                <div id="chatHistory" class="chat-history"></div>
+            </div>
+        </div>
+
+        <div id="chatScreen" class="chat-screen" style="display: none;">
+            <div class="chat-header">
+                <button onclick="backToChats()" class="back-btn">← К списку заданий</button>
+                <div class="chat-info">
+                    <span class="chat-student" id="chatStudentName"></span>
+                    <span class="oge-topic-badge" id="chatTopic"></span>
+                </div>
+                <span id="attemptsCounter" class="attempts-counter">Попыток: 0/3</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Напиши условие задачи..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <span>ИИ-помощник думает</span>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
